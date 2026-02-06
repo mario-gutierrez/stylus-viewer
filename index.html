@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylus Viewer - 3D Model Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="container">
+        <canvas id="canvas3d"></canvas>
+        
+        <div id="controls-panel">
+            <h2>Quaternion Rotation Controls</h2>
+            
+            <div class="control-group">
+                <label for="qx">X Component:</label>
+                <input type="range" id="qx" min="-1" max="1" step="0.01" value="0">
+                <span id="qx-value">0.00</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="qy">Y Component:</label>
+                <input type="range" id="qy" min="-1" max="1" step="0.01" value="0">
+                <span id="qy-value">0.00</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="qz">Z Component:</label>
+                <input type="range" id="qz" min="-1" max="1" step="0.01" value="0">
+                <span id="qz-value">0.00</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="qw">W Component:</label>
+                <input type="range" id="qw" min="-1" max="1" step="0.01" value="1">
+                <span id="qw-value">1.00</span>
+            </div>
+            
+            <div class="control-group">
+                <button id="reset-btn">Reset Rotation</button>
+                <button id="normalize-btn">Normalize Quaternion</button>
+            </div>
+            
+            <div class="info">
+                <p><strong>Magnitude:</strong> <span id="magnitude">1.00</span></p>
+                <p class="hint">Tip: Quaternions should be normalized (magnitude = 1) for proper rotation</p>
+            </div>
+        </div>
+    </div>
+    
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/viewer.js"></script>
+</body>
+</html>
